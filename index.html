@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AVANIX AI - Smart Analysis</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">AVANIX AI</div>
+
+        <h2>سامانه تحلیل هوشمند بازار</h2>
+
+        <p class="subtitle">
+            Smart Market Analysis & Simulation
+        </p>
+
+    </header>
+
+
+    <!-- MARKET SETTINGS -->
+
+    <section class="panel">
+
+        <h2>تنظیمات تحلیل بازار</h2>
+
+        <label for="coin">نماد ارز دیجیتال</label>
+
+        <input
+            type="text"
+            id="coin"
+            value="BTC"
+            placeholder="مثلاً BTC"
+        >
+
+        <label for="timeframe">تایم‌فریم</label>
+
+        <select id="timeframe">
+
+            <option value="15m">۱۵ دقیقه</option>
+            <option value="5m">۵ دقیقه</option>
+            <option value="1h">۱ ساعت</option>
+            <option value="4h">۴ ساعت</option>
+            <option value="1d">روزانه</option>
+
+        </select>
+
+        <label for="market">نوع بازار</label>
+
+        <select id="market">
+
+            <option value="Spot">Spot</option>
+            <option value="Futures">Futures Demo</option>
+
+        </select>
+
+        <button
+            id="analyze-btn"
+            type="button"
+            onclick="analyze()">
+
+            شروع تحلیل هوشمند
+
+        </button>
+
+        <p id="market-status">
+            آماده دریافت اطلاعات بازار
+        </p>
+
+    </section>
+
+
+    <!-- MAIN ANALYSIS -->
+
+    <section class="panel">
+
+        <h2>گزارش تحلیل AVANIX</h2>
+
+        <div id="result">
+
+            هنوز تحلیلی انجام نشده است.
+
+        </div>
+
+    </section>
+
+
+    <!-- SMART ALERT -->
+
+    <section class="panel">
+
+        <h2>هشدار هوشمند AVANIX</h2>
+
+        <div id="alert-panel">
+
+            منتظر انجام تحلیل هستیم.
+
+        </div>
+
+    </section>
+
+
+    <!-- PRICE CHART -->
+
+    <section class="panel">
+
+        <h2>نمودار قیمت</h2>
+
+        <div
+            id="chart"
+            style="width:100%;height:350px;">
+
+        </div>
+
+    </section>
+
+
+    <!-- RSI CHART -->
+
+    <section class="panel">
+
+        <h2>نمودار RSI</h2>
+
+        <div
+            id="rsi-chart"
+            style="width:100%;height:220px;">
+
+        </div>
+
+    </section>
+
+
+    <!-- MACD CHART -->
+
+    <section class="panel">
+
+        <h2>نمودار MACD</h2>
+
+        <div
+            id="macd-chart"
+            style="width:100%;height:220px;">
+
+        </div>
+
+    </section>
+
+
+    <!-- SIGNAL ENGINE -->
+
+    <section
+        class="panel"
+        id="smart-signal-panel">
+
+        <h2>موتور سیگنال‌دهی AVANIX AI</h2>
+
+        <div id="signal-status">
+
+            هنوز تحلیلی انجام نشده است.
+
+        </div>
+
+        <div id="signal-score"></div>
+
+        <div id="signal-direction"></div>
+
+        <div id="signal-reasons"></div>
+
+        <p class="subtitle">
+
+            تحلیل دوطرفه LONG و SHORT
+
+        </p>
+
+    </section>
+
+
+    <!-- POSITION SIMULATOR -->
+
+    <section
+        class="panel"
+        id="position-panel">
+
+        <h2>مدیریت پوزیشن آزمایشی AVANIX</h2>
+
+        <p class="subtitle">
+
+            سناریوهای فرضی LONG و SHORT
+
+        </p>
+
+        <div id="position-status">
+
+            منتظر تحلیل بازار هستیم.
+
+        </div>
+
+        <div id="position-details"></div>
+
+        <p class="subtitle">
+
+            این اطلاعات صرفاً آموزشی و شبیه‌سازی هستند.
+            هیچ سفارش واقعی در صرافی ثبت نمی‌شود.
+
+        </p>
+
+    </section>
+
+
+    <!-- BACKTEST -->
+
+    <section
+        class="panel"
+        id="backtest-panel">
+
+        <h2>موتور بک‌تست AVANIX AI</h2>
+
+        <p class="subtitle">
+
+            ارزیابی قواعد تحلیلی روی داده‌های تاریخی
+
+        </p>
+
+        <label for="backtest-balance">
+
+            سرمایه فرضی
+
+        </label>
+
+        <input
+            type="number"
+            id="backtest-balance"
+            value="10000"
+            min="100"
+        >
+
+        <button
+            type="button"
+            id="backtest-btn"
+            onclick="runBacktest()">
+
+            اجرای بک‌تست
+
+        </button>
+
+        <div id="backtest-status">
+
+            هنوز بک‌تستی انجام نشده است.
+
+        </div>
+
+        <div id="backtest-results"></div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section class="panel">
+
+        <h2>تاریخچه تحلیل‌های AVANIX</h2>
+
+        <p class="subtitle">
+
+            ۳۰ گزارش آخر تحلیل‌های ذخیره‌شده
+
+        </p>
+
+        <div id="history-count">
+
+            تعداد تحلیل‌ها: ۰
+
+        </div>
+
+        <div id="history-list">
+
+            هنوز گزارشی ذخیره نشده است.
+
+        </div>
+
+        <button
+            type="button"
+            onclick="clearHistory()">
+
+            پاک‌کردن تاریخچه
+
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        AVANIX AI © 2026
+
+        <br>
+
+        Smart Educational Market Analysis
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="./signal-engine.js"></script>
+
+<script src="./backtest-engine.js"></script>
+
+<script src="./app.js"></script>
+
+<script src="./history.js"></script>
+
+
+</body>
+
+</html>

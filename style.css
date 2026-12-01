@@ -1,0 +1,100 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #080e0c;
+  color: #f2f5f2;
+  font-family: Arial, sans-serif;
+  direction: rtl;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+}
+
+.header {
+  background: linear-gradient(135deg, #10271d, #09130e);
+  border: 1px solid #b18b25;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  color: #d6b44b;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #a7b5ab;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.panel {
+  background: #101a15;
+  border: 1px solid #26382c;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+h2, h3 {
+  color: #d6b44b;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #080e0c;
+  color: white;
+  border: 1px solid #455b49;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+button {
+  background: linear-gradient(135deg, #d6b44b, #92701c);
+  color: #07100b;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#result {
+  background: #0b130e;
+  border: 1px solid #354c3b;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 18px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+#market-status {
+  color: #d6b44b;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  color: #77877b;
+  font-size: 12px;
+  padding: 20px;
+}
